@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency Markup Settings - Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8 font-sans">
+  
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6">
+      <p class="text-sm text-gray-500 mb-1">Budget Settings → Agency Markup</p>
+      <h1 class="text-2xl font-bold text-gray-800">Agency Markup Rates</h1>
+      <p class="text-gray-600 mt-1">Set default markup rates for clients and campaigns</p>
+    </div>
+
+    <!-- Default Rate Card -->
+    <div class="bg-white rounded-lg border-2 border-dashed border-gray-300 p-6 mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-semibold text-gray-700">Default Agency Markup</h2>
+        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">Applies to all new clients</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex-1 bg-gray-100 border border-gray-300 rounded px-4 py-3 text-gray-700">
+          <span class="text-2xl font-bold">25</span><span class="text-lg">%</span>
+        </div>
+        <button class="bg-gray-800 text-white px-4 py-3 rounded font-medium">Update Default</button>
+      </div>
+    </div>
+
+    <!-- Client Markup Table -->
+    <div class="bg-white rounded-lg border-2 border-dashed border-gray-300 p-6 mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-semibold text-gray-700">Client Markup Rates</h2>
+        <button class="text-sm text-blue-600 font-medium">+ Add Client Rate</button>
+      </div>
+      
+      <table class="w-full">
+        <thead>
+          <tr class="text-left text-sm text-gray-500 border-b border-gray-200">
+            <th class="pb-3">Client</th>
+            <th class="pb-3">Markup Rate</th>
+            <th class="pb-3">Campaigns</th>
+            <th class="pb-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-100">
+            <td class="py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-medium">A</div>
+                <span class="font-medium text-gray-800">Acme Corp</span>
+              </div>
+            </td>
+            <td class="py-4">
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">50%</span>
+            </td>
+            <td class="py-4 text-gray-600">3 campaigns (1 custom rate)</td>
+            <td class="py-4 text-right">
+              <button class="text-gray-400 hover:text-gray-600">Edit</button>
+            </td>
+          </tr>
+          <tr class="border-b border-gray-100">
+            <td class="py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-medium">B</div>
+                <span class="font-medium text-gray-800">Beta Industries</span>
+              </div>
+            </td>
+            <td class="py-4">
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">30%</span>
+            </td>
+            <td class="py-4 text-gray-600">5 campaigns (default rate)</td>
+            <td class="py-4 text-right">
+              <button class="text-gray-400 hover:text-gray-600">Edit</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-medium">G</div>
+                <span class="font-medium text-gray-800">Gamma LLC</span>
+              </div>
+            </td>
+            <td class="py-4">
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full font-medium">25% (default)</span>
+            </td>
+            <td class="py-4 text-gray-600">2 campaigns (default rate)</td>
+            <td class="py-4 text-right">
+              <button class="text-gray-400 hover:text-gray-600">Edit</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Campaign Override Example -->
+    <div class="bg-white rounded-lg border-2 border-dashed border-gray-300 p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-semibold text-gray-700">Campaign-Level Overrides</h2>
+        <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">Acme Corp → Campaigns</span>
+      </div>
+      
+      <div class="space-y-3">
+        <div class="flex items-center justify-between bg-gray-50 rounded-lg p-4">
+          <div>
+            <p class="font-medium text-gray-800">Summer Promo 2024</p>
+            <p class="text-sm text-gray-500">12 posts • Active</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium text-sm">50% (client default)</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-gray-50 rounded-lg p-4 border-2 border-blue-200">
+          <div>
+            <p class="font-medium text-gray-800">Q1 Product Launch</p>
+            <p class="text-sm text-gray-500">24 posts • Active</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium text-sm">65% (custom)</span>
+            <span class="text-xs text-blue-600">✎ Override</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-gray-50 rounded-lg p-4">
+          <div>
+            <p class="font-medium text-gray-800">Brand Awareness</p>
+            <p class="text-sm text-gray-500">8 posts • Draft</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium text-sm">50% (client default)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Note -->
+    <p class="text-center text-sm text-gray-400 mt-6">Wireframe • Adria Studio • Affiliate Network</p>
+  </div>
+
+</body>
+</html>
