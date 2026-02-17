@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW Wireframe - Team Members (Workspace Settings)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  
+  <!-- Header -->
+  <header class="border-b border-gray-800 px-6 py-4">
+    <div class="flex items-center justify-between max-w-7xl mx-auto">
+      <div class="flex items-center gap-4">
+        <div class="w-8 h-8 bg-yellow-500 rounded-lg"></div>
+        <span class="font-medium">Acme Inc.</span>
+      </div>
+      <div class="w-8 h-8 bg-gray-700 rounded-full"></div>
+    </div>
+  </header>
+
+  <div class="flex max-w-7xl mx-auto">
+    <!-- Sidebar - Settings Nav -->
+    <aside class="w-64 border-r border-gray-800 min-h-screen p-4">
+      <h2 class="text-xs text-gray-500 font-medium px-3 mb-2">WORKSPACE SETTINGS</h2>
+      <nav class="space-y-1">
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-gray-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          General
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-yellow-500/10 text-yellow-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          Team Members
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-gray-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+          </svg>
+          Billing
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-gray-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+          Security
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">Team Members</h1>
+          <p class="text-gray-400 mt-1">Manage who has access to this workspace</p>
+        </div>
+        <button class="px-4 py-2 bg-yellow-500 text-black font-medium rounded-lg hover:bg-yellow-400">
+          + Invite Member
+        </button>
+      </div>
+
+      <!-- Team Members Table -->
+      <div class="bg-gray-800 rounded-xl overflow-hidden">
+        <table class="w-full">
+          <thead class="bg-gray-700/50">
+            <tr class="text-left text-gray-400 text-sm">
+              <th class="px-6 py-4">Member</th>
+              <th class="px-6 py-4">Role</th>
+              <th class="px-6 py-4">Brand Access</th>
+              <th class="px-6 py-4">Joined</th>
+              <th class="px-6 py-4"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-700">
+            <!-- Admin -->
+            <tr>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold">JD</div>
+                  <div>
+                    <p class="font-medium">John Doe</p>
+                    <p class="text-gray-400 text-sm">john@acme.com</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-sm">Admin</span>
+              </td>
+              <td class="px-6 py-4 text-gray-400">All brands</td>
+              <td class="px-6 py-4 text-gray-400">Jan 15, 2026</td>
+              <td class="px-6 py-4">
+                <button class="text-gray-400 hover:text-white">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Client Role -->
+            <tr>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center font-bold">SM</div>
+                  <div>
+                    <p class="font-medium">Sarah Miller</p>
+                    <p class="text-gray-400 text-sm">sarah@clientco.com</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">Client</span>
+              </td>
+              <td class="px-6 py-4 text-gray-400">Product A, Product B</td>
+              <td class="px-6 py-4 text-gray-400">Feb 3, 2026</td>
+              <td class="px-6 py-4">
+                <button class="text-gray-400 hover:text-white">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+
+            <!-- View Only -->
+            <tr>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center font-bold">MJ</div>
+                  <div>
+                    <p class="font-medium">Mike Johnson</p>
+                    <p class="text-gray-400 text-sm">mike@acme.com</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="px-3 py-1 bg-gray-700 text-gray-400 rounded-full text-sm">View Only</span>
+              </td>
+              <td class="px-6 py-4 text-gray-400">Product A only</td>
+              <td class="px-6 py-4 text-gray-400">Feb 10, 2026</td>
+              <td class="px-6 py-4">
+                <button class="text-gray-400 hover:text-white">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Pending Invite -->
+            <tr class="opacity-60">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium">alex@partner.com</p>
+                    <p class="text-yellow-500 text-sm">Invite pending...</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">Client</span>
+              </td>
+              <td class="px-6 py-4 text-gray-400">All brands</td>
+              <td class="px-6 py-4 text-gray-400">Sent Feb 15</td>
+              <td class="px-6 py-4">
+                <button class="text-gray-400 hover:text-white">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Roles Legend -->
+      <div class="mt-6 p-4 bg-gray-800/50 rounded-lg">
+        <p class="text-sm font-medium mb-3">Role Permissions</p>
+        <div class="grid grid-cols-3 gap-4 text-sm">
+          <div>
+            <span class="text-yellow-500 font-medium">Admin</span>
+            <p class="text-gray-400">Full access, can manage team</p>
+          </div>
+          <div>
+            <span class="text-blue-400 font-medium">Client</span>
+            <p class="text-gray-400">View campaigns, no payout data</p>
+          </div>
+          <div>
+            <span class="text-gray-400 font-medium">View Only</span>
+            <p class="text-gray-400">Read-only access to assigned brands</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Note for devs -->
+  <div class="fixed bottom-4 left-4 bg-gray-800 p-4 rounded-lg max-w-xs text-sm z-50">
+    <p class="text-yellow-500 font-medium mb-1">📝 Design Note</p>
+    <p class="text-gray-400">Team Members moved to Workspace Settings. Three roles: Admin, Client, View-Only. Brand Access column allows restricting to specific brands.</p>
+  </div>
+
+</body>
+</html>

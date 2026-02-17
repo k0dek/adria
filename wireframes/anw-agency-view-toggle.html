@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW Wireframe - Agency View Toggle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  
+  <!-- Header -->
+  <header class="border-b border-gray-800 px-6 py-4">
+    <div class="flex items-center justify-between max-w-7xl mx-auto">
+      <div class="flex items-center gap-4">
+        <div class="w-8 h-8 bg-yellow-500 rounded-lg"></div>
+        <span class="font-medium">ClientCo Workspace</span>
+      </div>
+      
+      <!-- Agency View Toggle -->
+      <div class="flex items-center gap-3 bg-gray-800 rounded-lg p-1">
+        <button class="px-4 py-2 bg-yellow-500 text-black rounded-md font-medium text-sm">
+          Agency View
+        </button>
+        <button class="px-4 py-2 text-gray-400 rounded-md text-sm hover:text-white">
+          Client View
+        </button>
+      </div>
+
+      <div class="w-8 h-8 bg-gray-700 rounded-full"></div>
+    </div>
+  </header>
+
+  <!-- Main Content - Agency View (Full Data) -->
+  <main class="max-w-7xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-6">Campaign Performance</h1>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-4 gap-4 mb-8">
+      <div class="bg-gray-800 rounded-xl p-4">
+        <p class="text-gray-400 text-sm">Total Spend</p>
+        <p class="text-2xl font-bold">$24,500</p>
+        <p class="text-green-400 text-sm mt-1">+12% vs last month</p>
+      </div>
+      <div class="bg-gray-800 rounded-xl p-4">
+        <p class="text-gray-400 text-sm">Total Views</p>
+        <p class="text-2xl font-bold">2.4M</p>
+      </div>
+      <div class="bg-gray-800 rounded-xl p-4">
+        <p class="text-gray-400 text-sm">Avg CPM</p>
+        <p class="text-2xl font-bold">$1.02</p>
+      </div>
+      <div class="bg-gray-800 rounded-xl p-4 border-2 border-dashed border-yellow-500/50">
+        <p class="text-gray-400 text-sm">Creator Payouts</p>
+        <p class="text-2xl font-bold">$18,200</p>
+        <p class="text-yellow-500 text-xs mt-1">⚠️ Hidden from clients</p>
+      </div>
+    </div>
+
+    <!-- Table showing creator-level data -->
+    <div class="bg-gray-800 rounded-xl overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-gray-700/50">
+          <tr class="text-left text-gray-400 text-sm">
+            <th class="px-6 py-4">Creator</th>
+            <th class="px-6 py-4">Posts</th>
+            <th class="px-6 py-4">Views</th>
+            <th class="px-6 py-4">Engagement</th>
+            <th class="px-6 py-4 border-l-2 border-dashed border-yellow-500/30">
+              <span class="text-yellow-500">Payout</span>
+              <span class="text-yellow-500/60 text-xs ml-1">(Agency only)</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-700">
+          <tr>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-purple-500 rounded-full"></div>
+                <span>@creator_alex</span>
+              </div>
+            </td>
+            <td class="px-6 py-4">12</td>
+            <td class="px-6 py-4">890K</td>
+            <td class="px-6 py-4">4.2%</td>
+            <td class="px-6 py-4 border-l-2 border-dashed border-yellow-500/30 text-yellow-400">$7,120</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-500 rounded-full"></div>
+                <span>@gaming_pro</span>
+              </div>
+            </td>
+            <td class="px-6 py-4">8</td>
+            <td class="px-6 py-4">650K</td>
+            <td class="px-6 py-4">3.8%</td>
+            <td class="px-6 py-4 border-l-2 border-dashed border-yellow-500/30 text-yellow-400">$5,200</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-green-500 rounded-full"></div>
+                <span>@clip_master</span>
+              </div>
+            </td>
+            <td class="px-6 py-4">15</td>
+            <td class="px-6 py-4">860K</td>
+            <td class="px-6 py-4">5.1%</td>
+            <td class="px-6 py-4 border-l-2 border-dashed border-yellow-500/30 text-yellow-400">$5,880</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Client View Preview Banner -->
+  <div class="fixed bottom-4 right-4 bg-yellow-500 text-black p-4 rounded-lg max-w-sm">
+    <p class="font-medium mb-1">👁 Preview Mode</p>
+    <p class="text-sm opacity-80">When viewing as "Client", the Payout column and Creator Payouts card will be hidden. Click "Client View" to preview.</p>
+  </div>
+
+  <!-- Note for devs -->
+  <div class="fixed bottom-4 left-4 bg-gray-800 p-4 rounded-lg max-w-xs text-sm">
+    <p class="text-yellow-500 font-medium mb-1">📝 Design Note</p>
+    <p class="text-gray-400">Toggle only visible to Agency users. Clients always see "Client View" with payout data hidden. Yellow dashed border shows agency-only data.</p>
+  </div>
+
+</body>
+</html>

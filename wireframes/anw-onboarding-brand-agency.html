@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW Wireframe - Onboarding: Brand vs Agency Selection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-8">
+  
+  <div class="max-w-md w-full">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <div class="w-12 h-12 bg-yellow-500 rounded-lg mx-auto mb-4"></div>
+      <h1 class="text-2xl font-bold">Welcome to AffiliateNetwork</h1>
+      <p class="text-gray-400 mt-2">Let's get you set up</p>
+    </div>
+
+    <!-- Selection Cards -->
+    <div class="space-y-4 mb-8">
+      <p class="text-center text-gray-300 mb-4">What best describes you?</p>
+      
+      <!-- Brand Option -->
+      <button class="w-full p-6 border-2 border-gray-700 rounded-xl hover:border-yellow-500 transition-colors text-left group">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-yellow-500/20">
+            <svg class="w-6 h-6 text-gray-400 group-hover:text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-lg">I'm a Brand</h3>
+            <p class="text-gray-400 text-sm">I want to find creators for my products</p>
+          </div>
+        </div>
+      </button>
+
+      <!-- Agency Option -->
+      <button class="w-full p-6 border-2 border-yellow-500 rounded-xl bg-yellow-500/10 text-left">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-lg">I'm an Agency</h3>
+            <p class="text-gray-400 text-sm">I manage campaigns for multiple clients</p>
+          </div>
+          <svg class="w-5 h-5 text-yellow-500 ml-auto" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </button>
+    </div>
+
+    <!-- Continue Button -->
+    <button class="w-full py-3 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition-colors">
+      Continue
+    </button>
+
+    <p class="text-center text-gray-500 text-sm mt-6">
+      Already have an account? <a href="#" class="text-yellow-500 hover:underline">Sign in</a>
+    </p>
+  </div>
+
+</body>
+</html>

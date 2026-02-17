@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW Wireframe - Workspace Switcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  
+  <!-- Header with Workspace Switcher -->
+  <header class="border-b border-gray-800 px-6 py-4">
+    <div class="flex items-center justify-between max-w-7xl mx-auto">
+      <!-- Logo + Workspace Switcher -->
+      <div class="flex items-center gap-4">
+        <div class="w-8 h-8 bg-yellow-500 rounded-lg"></div>
+        
+        <!-- Workspace Dropdown (Open State) -->
+        <div class="relative">
+          <button class="flex items-center gap-2 px-3 py-2 bg-gray-800 rounded-lg hover:bg-gray-700">
+            <div class="w-6 h-6 bg-blue-500 rounded text-xs flex items-center justify-center font-bold">A</div>
+            <span class="font-medium">Acme Inc.</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div class="absolute top-full left-0 mt-2 w-72 bg-gray-800 border border-gray-700 rounded-xl shadow-xl z-50">
+            <div class="p-2">
+              <p class="text-xs text-gray-500 px-3 py-2">YOUR WORKSPACES</p>
+              
+              <!-- Current Workspace -->
+              <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-yellow-500/10 text-left">
+                <div class="w-8 h-8 bg-blue-500 rounded text-sm flex items-center justify-center font-bold">A</div>
+                <div class="flex-1">
+                  <p class="font-medium">Acme Inc.</p>
+                  <p class="text-xs text-gray-400">3 campaigns · $12,500 budget</p>
+                </div>
+                <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </button>
+
+              <!-- Other Workspaces -->
+              <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-700 text-left mt-1">
+                <div class="w-8 h-8 bg-purple-500 rounded text-sm flex items-center justify-center font-bold">B</div>
+                <div class="flex-1">
+                  <p class="font-medium">BrandX Gaming</p>
+                  <p class="text-xs text-gray-400">1 campaign · $5,000 budget</p>
+                </div>
+              </button>
+
+              <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-700 text-left mt-1">
+                <div class="w-8 h-8 bg-green-500 rounded text-sm flex items-center justify-center font-bold">C</div>
+                <div class="flex-1">
+                  <p class="font-medium">ClientCo (Agency)</p>
+                  <p class="text-xs text-gray-400">5 campaigns · $45,000 budget</p>
+                </div>
+                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded">Client</span>
+              </button>
+            </div>
+
+            <div class="border-t border-gray-700 p-2">
+              <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-700 text-left text-gray-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                <span>Create new workspace</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side nav -->
+      <div class="flex items-center gap-4">
+        <button class="text-gray-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+          </svg>
+        </button>
+        <div class="w-8 h-8 bg-gray-700 rounded-full"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Preview -->
+  <main class="max-w-7xl mx-auto p-6">
+    <div class="bg-gray-800/50 rounded-xl p-8 text-center">
+      <p class="text-gray-400">Dashboard content for selected workspace...</p>
+    </div>
+  </main>
+
+  <!-- Note for devs -->
+  <div class="fixed bottom-4 left-4 bg-gray-800 p-4 rounded-lg max-w-xs text-sm">
+    <p class="text-yellow-500 font-medium mb-1">📝 Design Note</p>
+    <p class="text-gray-400">Same email can access multiple workspaces. Dropdown shows all workspaces user is a member of. "Client" badge shows workspace role.</p>
+  </div>
+
+</body>
+</html>
