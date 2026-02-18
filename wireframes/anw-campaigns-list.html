@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW - Campaigns List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #111; color: #eee; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif; }
+    .sidebar { background: #111; border-right: 1px solid #2a2a2a; }
+    .stat-card { background: #191919; border: 1px solid #222; border-radius: 12px; }
+    .nav-item { padding: 10px; border-radius: 12px; color: #7b7b7b; }
+    .nav-item.active { background: #191919; border: 1px solid #222; color: #eee; }
+    .nav-item:hover { color: #eee; }
+    .tab { padding: 12px 16px; color: #7b7b7b; border-bottom: 2px solid transparent; }
+    .tab.active { color: #eee; border-bottom-color: #eee; }
+    .status-badge { padding: 4px 12px; border-radius: 999px; font-size: 13px; }
+    .status-active { background: #22c55e; color: #fff; }
+    .status-in-review { background: #f59e0b; color: #fff; }
+    .status-no-budget { background: #ef4444; color: #fff; }
+    .status-ended { background: #3b82f6; color: #fff; }
+    .status-paused { background: #6366f1; color: #fff; }
+    .status-draft { background: transparent; border: 1px solid #444; color: #888; }
+    .btn-outline { background: transparent; border: 1px solid #333; border-radius: 8px; padding: 6px 12px; color: #eee; }
+    .btn-outline:hover { border-color: #555; }
+    .progress-bar { height: 6px; background: #333; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; }
+    .table-row { border-bottom: 1px solid #222; }
+    .table-row:hover { background: #191919; }
+    .view-toggle { display: flex; border: 1px solid #333; border-radius: 8px; overflow: hidden; }
+    .view-toggle button { padding: 8px 16px; background: transparent; color: #888; }
+    .view-toggle button.active { background: #eee; color: #111; }
+    .workspace-item { border: 1px solid #222; border-radius: 12px; padding: 12px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="sidebar w-[282px] flex flex-col shrink-0">
+      <!-- Logo -->
+      <div class="h-[88px] flex items-center px-4 border-b border-[#2a2a2a]">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-[#222] rounded-xl flex items-center justify-center">
+            <span class="text-xl">🔗</span>
+          </div>
+          <span class="font-semibold text-lg">AffiliateNetwork.com</span>
+        </div>
+      </div>
+
+      <!-- Create Campaign Button -->
+      <div class="px-4 py-3.5 border-b border-[#2a2a2a]">
+        <button class="w-full bg-[#eee] text-[#111] rounded-xl py-2.5 font-medium flex items-center justify-center gap-2">
+          <span class="text-lg">+</span>
+          Create campaign
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 p-4 space-y-1.5 border-b border-[#2a2a2a]">
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>🏠</span> Dashboard
+        </a>
+        <a href="#" class="nav-item active flex items-center gap-2">
+          <span>📢</span> Campaigns
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>💳</span> Payments
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>👥</span> Team Members
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2 justify-between">
+          <span class="flex items-center gap-2"><span>🎬</span> Creators</span>
+          <span>▼</span>
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2 justify-between">
+          <span class="flex items-center gap-2"><span>⚙️</span> Settings</span>
+          <span>▼</span>
+        </a>
+      </nav>
+
+      <!-- Workspace Selector -->
+      <div class="p-4 border-b border-[#2a2a2a]">
+        <div class="workspace-item flex items-center gap-2">
+          <div class="w-5 h-5 bg-gradient-to-br from-pink-400 to-purple-500 rounded"></div>
+          <span class="flex-1">Rizz.app</span>
+          <span>▼</span>
+        </div>
+      </div>
+
+      <!-- User -->
+      <div class="p-4">
+        <div class="flex items-center gap-2 p-3 border border-[#2a2a2a] rounded-xl">
+          <div class="w-5 h-5 bg-gradient-to-br from-blue-400 to-green-400 rounded-full"></div>
+          <span class="text-sm truncate">kosta@adria.studio</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+      <!-- Header -->
+      <header class="h-[88px] flex items-center justify-between px-6 border-b border-[#222]">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">📊</span>
+          <span class="font-medium">Campaigns</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="view-toggle">
+            <button class="active">Agency View</button>
+            <button>Client View</button>
+          </div>
+          <button class="w-10 h-10 rounded-lg bg-[#191919] flex items-center justify-center">🌙</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="flex-1 overflow-auto p-6">
+        <!-- Statistics -->
+        <section class="mb-8">
+          <h2 class="text-xl font-medium mb-4">Statistics</h2>
+          <div class="flex gap-4">
+            <div class="stat-card flex-1 p-4">
+              <div class="flex items-center justify-between text-sm text-[#7b7b7b] mb-2">
+                <span>Available Cash</span>
+                <span>💰</span>
+              </div>
+              <div class="text-2xl font-semibold">$2,184</div>
+            </div>
+            <div class="stat-card flex-1 p-4">
+              <div class="flex items-center justify-between text-sm text-[#7b7b7b] mb-2">
+                <span>Budget Spent</span>
+                <span>📄</span>
+              </div>
+              <div class="text-2xl font-semibold">$41,184</div>
+            </div>
+            <div class="stat-card flex-1 p-4">
+              <div class="flex items-center justify-between text-sm text-[#7b7b7b] mb-2">
+                <span>Budget Left</span>
+                <span>🎥</span>
+              </div>
+              <div class="text-2xl font-semibold">$2,184 <span class="text-sm text-[#7b7b7b]">24%</span></div>
+            </div>
+            <div class="stat-card flex-1 p-4">
+              <div class="flex items-center justify-between text-sm text-[#7b7b7b] mb-2">
+                <span>Profit</span>
+                <span>📊</span>
+              </div>
+              <div class="text-2xl font-semibold">112.8M</div>
+            </div>
+            <div class="stat-card flex-1 p-4">
+              <div class="flex items-center justify-between text-sm text-[#7b7b7b] mb-2">
+                <span>Total Views</span>
+                <span>👁️</span>
+              </div>
+              <div class="text-2xl font-semibold">112.8M</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Campaigns Section -->
+        <section>
+          <h2 class="text-xl font-medium mb-4">Rizz.app Campaigns</h2>
+          
+          <!-- Tabs -->
+          <div class="flex gap-4 border-b border-[#222] mb-4">
+            <button class="tab active">All Campaigns <span class="ml-1 text-[#7b7b7b]">2</span></button>
+            <button class="tab flex items-center gap-1">
+              <span class="text-green-500">▶</span> Active <span class="text-[#7b7b7b]">2</span>
+            </button>
+            <button class="tab flex items-center gap-1">
+              <span class="text-red-500">🎥</span> No Budget <span class="text-[#7b7b7b]">1</span>
+            </button>
+            <button class="tab flex items-center gap-1">
+              <span class="text-yellow-500">⏳</span> In Review <span class="text-[#7b7b7b]">1</span>
+            </button>
+            <button class="tab flex items-center gap-1">
+              <span class="text-indigo-500">⏸</span> Paused <span class="text-[#7b7b7b]">0</span>
+            </button>
+            <button class="tab flex items-center gap-1">
+              <span class="text-blue-500">⏹</span> Ended <span class="text-[#7b7b7b]">0</span>
+            </button>
+            <button class="tab flex items-center gap-1">
+              <span class="text-[#555]">○</span> Drafts <span class="text-[#7b7b7b]">9+</span>
+            </button>
+          </div>
+
+          <!-- Table -->
+          <div class="border border-[#222] rounded-xl overflow-hidden">
+            <!-- Table Header -->
+            <div class="flex items-center px-4 py-3 text-sm text-[#7b7b7b] border-b border-[#222]">
+              <div class="w-[360px]">Campaign Name</div>
+              <div class="w-[120px]">Status ▼</div>
+              <div class="w-[200px]">Budget Spent ▼</div>
+              <div class="w-[100px]">Profit ▼</div>
+              <div class="flex-1"></div>
+            </div>
+
+            <!-- Table Rows -->
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">🎯</div>
+                <span>Rizz App Campaign (Main Campaign...)</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-no-budget">🎥 No Budget</span></div>
+              <div class="w-[200px] flex items-center gap-2">
+                <span>$0 / $0</span>
+                <div class="progress-bar w-16"><div class="progress-fill bg-gray-500" style="width: 0%"></div></div>
+                <span class="text-[#7b7b7b]">0%</span>
+              </div>
+              <div class="w-[100px]">$5.2K</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">✏️ Edit</button>
+                <button class="btn-outline">💰 Top Up</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">📱</div>
+                <span>Rizz App Campaign 2</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-in-review">⏳ In Review</span></div>
+              <div class="w-[200px] flex items-center gap-2">
+                <span>$999.9K / 999.9K</span>
+                <div class="progress-bar w-16"><div class="progress-fill bg-blue-500" style="width: 50%"></div></div>
+                <span class="text-[#7b7b7b]">50%</span>
+              </div>
+              <div class="w-[100px]">$5.2K</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">✏️ Edit</button>
+                <button class="btn-outline">💰 Top Up</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">💡</div>
+                <span>Rizz App Campaign (Main Campaign...)</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-active">▶ Active</span></div>
+              <div class="w-[200px] flex items-center gap-2">
+                <span>$28K / $30K</span>
+                <div class="progress-bar w-16"><div class="progress-fill bg-red-500" style="width: 95%"></div></div>
+                <span class="text-[#7b7b7b]">95%</span>
+              </div>
+              <div class="w-[100px]">$5.2K</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">✏️ Edit</button>
+                <button class="btn-outline">💰 Top Up</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center">🔥</div>
+                <span>Rizz App Campaign 2</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-ended">⏹ Ended</span></div>
+              <div class="w-[200px] flex items-center gap-2">
+                <span>$7.5K / $10K</span>
+                <div class="progress-bar w-16"><div class="progress-fill bg-blue-500" style="width: 75%"></div></div>
+                <span class="text-[#7b7b7b]">75%</span>
+              </div>
+              <div class="w-[100px]">$5.2K</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">✏️ Edit</button>
+                <button class="btn-outline">💰 Top Up</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center">🔥</div>
+                <span>Rizz App Campaign 2</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-paused">⏸ Paused</span></div>
+              <div class="w-[200px] flex items-center gap-2">
+                <span>$5.2K / $30.2K</span>
+                <div class="progress-bar w-16"><div class="progress-fill bg-blue-500" style="width: 67%"></div></div>
+                <span class="text-[#7b7b7b]">67%</span>
+              </div>
+              <div class="w-[100px]">$5.2K</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">✏️ Edit</button>
+                <button class="btn-outline">💰 Top Up</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+
+            <!-- Draft Rows -->
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-teal-400 rounded-full flex items-center justify-center">✨</div>
+                <span>Rizz App Campaign 2</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-draft">○ Draft</span></div>
+              <div class="w-[200px]">-</div>
+              <div class="w-[100px]">-</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">⏯ Continue Setup</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+
+            <div class="table-row flex items-center px-4 py-3">
+              <div class="w-[360px] flex items-center gap-3">
+                <div class="w-8 h-8 bg-pink-400 rounded-full flex items-center justify-center">🎨</div>
+                <span>Rizz App Campaign 2</span>
+              </div>
+              <div class="w-[120px]"><span class="status-badge status-draft">○ Draft</span></div>
+              <div class="w-[200px]">-</div>
+              <div class="w-[100px]">-</div>
+              <div class="flex-1 flex justify-end gap-2">
+                <button class="btn-outline">⏯ Continue Setup</button>
+                <button class="p-2">⋮</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW - Budget Settings (Markup Override)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif; }
+    .sidebar { background: #fff; border-right: 1px solid #e5e5e5; }
+    .nav-item { padding: 10px; border-radius: 12px; color: #666; }
+    .nav-item.active { background: #f5f5f5; color: #111; }
+    .nav-item:hover { background: #f9f9f9; }
+    .step { color: #999; }
+    .step.completed { color: #22c55e; }
+    .step.current { color: #111; font-weight: 500; }
+    .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; cursor: pointer; }
+    .card.selected { border-color: #111; background: #fafafa; }
+    .card:hover { border-color: #999; }
+    .quick-amount { border: 1px solid #e5e5e5; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+    .quick-amount:hover { border-color: #999; }
+    .payment-type { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 20px; cursor: pointer; color: #666; }
+    .payment-type.selected { border-color: #111; background: #111; color: #fff; }
+    .btn-primary { background: #111; color: #fff; border-radius: 10px; padding: 12px 24px; }
+    .btn-secondary { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 12px 24px; }
+    .workspace-item { border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="sidebar w-[282px] flex flex-col shrink-0">
+      <!-- Logo -->
+      <div class="h-[88px] flex items-center px-4 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center">
+            <span class="text-xl">🔗</span>
+          </div>
+          <span class="font-semibold text-lg">AffiliateNetwork.com</span>
+        </div>
+      </div>
+
+      <!-- Create Campaign Button -->
+      <div class="px-4 py-3.5 border-b border-gray-200">
+        <button class="w-full bg-[#111] text-white rounded-xl py-2.5 font-medium flex items-center justify-center gap-2">
+          <span class="text-lg">+</span>
+          Create campaign
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 p-4 space-y-1.5 border-b border-gray-200">
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>🏠</span> Dashboard
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>📢</span> Campaigns
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>💳</span> Payments
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2 justify-between">
+          <span class="flex items-center gap-2"><span>🎬</span> Creators</span>
+          <span>▼</span>
+        </a>
+        <div class="nav-item active flex flex-col gap-1">
+          <div class="flex items-center gap-2 justify-between">
+            <span class="flex items-center gap-2"><span>⚙️</span> Settings</span>
+            <span>▲</span>
+          </div>
+          <div class="pl-8 space-y-1 mt-2">
+            <a href="#" class="block text-sm py-1 text-[#111]">Workspace</a>
+            <a href="#" class="block text-sm py-1 text-gray-500">Discord Connections</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Workspace Selector -->
+      <div class="p-4 border-b border-gray-200">
+        <div class="workspace-item flex items-center gap-2">
+          <div class="w-5 h-5 bg-gradient-to-br from-pink-400 to-purple-500 rounded"></div>
+          <span class="flex-1">Rizz.app</span>
+          <span>▼</span>
+        </div>
+      </div>
+
+      <!-- User -->
+      <div class="p-4">
+        <div class="flex items-center gap-2 p-3 border border-gray-200 rounded-xl">
+          <div class="w-5 h-5 bg-gradient-to-br from-blue-400 to-green-400 rounded-full"></div>
+          <span class="text-sm truncate">kosta@adria.studio</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+      <!-- Header -->
+      <header class="h-[88px] flex items-center px-6 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">📊</span>
+          <span class="font-medium">Campaigns</span>
+          <span class="text-gray-400">›</span>
+          <span class="font-medium">Create Campaign</span>
+        </div>
+      </header>
+
+      <!-- Stepper -->
+      <div class="px-6 py-4 border-b border-gray-200">
+        <div class="flex items-center gap-6">
+          <div class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Brand Information
+          </div>
+          <div class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Campaign Type
+          </div>
+          <div class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Campaign Details
+          </div>
+          <div class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Campaign Rules
+          </div>
+          <div class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Video Examples (Optional)
+          </div>
+          <div class="step current flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center text-xs"></span>
+            Budget Settings
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="flex-1 overflow-auto p-6">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-semibold mb-2">Budget Settings</h1>
+          <p class="text-gray-500 mb-8">Adjust your Budget for the following campaign.</p>
+
+          <!-- Total Campaign Budget -->
+          <section class="mb-8">
+            <h2 class="font-medium mb-4">Total Campaign Budget</h2>
+            <div class="border border-gray-200 rounded-xl p-4 mb-4">
+              <div class="flex items-center">
+                <span class="text-gray-500 mr-2">$</span>
+                <input type="text" value="5" class="text-lg outline-none flex-1" />
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button class="quick-amount">$5.000</button>
+              <button class="quick-amount">$10.000</button>
+              <button class="quick-amount">$15.000</button>
+              <button class="quick-amount">$25.000</button>
+            </div>
+          </section>
+
+          <!-- Set Markup -->
+          <section class="mb-8 pb-8 border-b border-gray-200">
+            <h2 class="font-medium mb-2">Set Markup</h2>
+            <p class="text-gray-500 text-sm mb-4">{description}</p>
+            
+            <div class="flex gap-4">
+              <!-- Client Default Card - Selected -->
+              <div class="card selected flex-1">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-medium">Client Default</span>
+                  <span class="w-6 h-6 rounded-full bg-[#111] text-white flex items-center justify-center text-xs">✓</span>
+                </div>
+                <div class="text-3xl font-semibold mb-2">20%</div>
+                <p class="text-sm text-gray-500">Standard markup agreed upon in client settings.</p>
+              </div>
+
+              <!-- Custom Override Card -->
+              <div class="card flex-1">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-medium">Custom Override</span>
+                  <span class="w-6 h-6 rounded-full border border-gray-300"></span>
+                </div>
+                <div class="text-3xl font-semibold mb-2 text-gray-400">Custom</div>
+                <p class="text-sm text-gray-500">Specific rate applied only to this campaign.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Payment Type -->
+          <section class="mb-8">
+            <h2 class="font-medium mb-4">How do you want to pay per post?</h2>
+            <div class="flex gap-3">
+              <button class="payment-type">CPM Only</button>
+              <button class="payment-type">Base Only</button>
+              <button class="payment-type selected">Base + CPM</button>
+              <button class="payment-type">Base + Bonus</button>
+            </div>
+          </section>
+
+          <!-- Region -->
+          <section class="mb-8">
+            <p class="text-gray-700">Serbian</p>
+          </section>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-between pt-4">
+            <div class="flex gap-3">
+              <button class="btn-secondary">Go Back</button>
+              <button class="btn-primary">Next Step</button>
+            </div>
+            <button class="btn-secondary">Save As Draft</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

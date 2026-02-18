@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW - Creator View (Base + Bonus Campaign)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif; }
+    .sidebar { background: #fff; border-right: 1px solid #e5e5e5; }
+    .nav-item { padding: 10px; border-radius: 12px; color: #666; }
+    .nav-item.active { background: #f5f5f5; color: #111; }
+    .tag { border: 1px solid; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+    .tag-cooking { border-color: #22c55e; color: #22c55e; }
+    .tag-beauty { border-color: #ec4899; color: #ec4899; }
+    .tag-cars { border-color: #3b82f6; color: #3b82f6; }
+    .campaign-card { border: 1px solid #e5e5e5; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .stat-box { background: #f5f5f5; border-radius: 8px; padding: 12px; text-align: center; }
+    .btn-primary { background: #111; color: #fff; border-radius: 10px; padding: 10px 20px; font-size: 14px; }
+    .btn-secondary { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 10px 20px; font-size: 14px; }
+    .video-thumb { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
+    .video-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: #fff; }
+    .bonus-tier { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .bonus-tier.reached { background: #ecfdf5; border-color: #22c55e; }
+    .workspace-item { border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Creator Sidebar -->
+    <aside class="sidebar w-[282px] flex flex-col shrink-0">
+      <div class="h-[88px] flex items-center px-4 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center">
+            <span class="text-xl">🔗</span>
+          </div>
+          <span class="font-semibold text-lg">AffiliateNetwork.com</span>
+        </div>
+      </div>
+
+      <div class="px-4 py-3.5 border-b border-gray-200">
+        <button class="w-full bg-[#111] text-white rounded-xl py-2.5 font-medium flex items-center justify-center gap-2">
+          <span class="text-lg">+</span>
+          Submit a post
+        </button>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-1.5 border-b border-gray-200">
+        <a href="#" class="nav-item active flex items-center gap-2">
+          <span>🔍</span> Explore Campaigns
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>🏠</span> Dashboard
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>⭐</span> My Campaigns
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>💰</span> Payouts
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>📱</span> Social Media Accounts
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>🔗</span> Referrals
+        </a>
+        <a href="#" class="nav-item flex items-center gap-2 justify-between">
+          <span class="flex items-center gap-2"><span>🔔</span> Notifications</span>
+          <span class="bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">2</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-b border-gray-200">
+        <a href="#" class="nav-item flex items-center gap-2">
+          <span>💬</span> Our Discord
+          <span class="text-gray-400 ml-auto">↗</span>
+        </a>
+      </div>
+
+      <div class="p-4">
+        <div class="flex items-center gap-2 p-3 border border-gray-200 rounded-xl">
+          <div class="w-5 h-5 bg-gradient-to-br from-blue-400 to-green-400 rounded-full"></div>
+          <span class="text-sm truncate">kosta@adria.studio</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+      <!-- Header -->
+      <header class="h-[88px] flex items-center justify-between px-6 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">📊</span>
+          <span class="font-medium">Explore Campaigns</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center">🔔</button>
+          <button class="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center">🌙</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="flex-1 overflow-auto p-6">
+        <!-- Tags -->
+        <div class="flex gap-2 mb-6">
+          <span class="tag tag-cooking">Cooking</span>
+          <span class="tag tag-beauty">Beauty</span>
+          <span class="tag tag-cars">Cars</span>
+        </div>
+
+        <!-- Campaign Card - Base + Bonus Type -->
+        <div class="campaign-card">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center text-white text-xl">
+                C
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-lg">Cantina Creator Fund</h3>
+                  <span class="text-gray-400">☆</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <div class="w-24 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-green-500 rounded-full" style="width: 24%"></div>
+                  </div>
+                  <span class="text-sm text-gray-500">4.2K of $14.2K paid out · 24%</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn-primary">Submit Post</button>
+              <button class="btn-secondary">Post Rules</button>
+              <button class="btn-secondary flex items-center gap-1">💬 Join Channel</button>
+            </div>
+          </div>
+
+          <!-- Stats Row - Base + Bonus Version -->
+          <div class="grid grid-cols-6 gap-3 mb-6">
+            <div class="stat-box">
+              <div class="text-xs text-gray-500 mb-1">Base Payment</div>
+              <div class="font-semibold text-green-600">$25</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs text-gray-500 mb-1">Max Bonus</div>
+              <div class="font-semibold">$350</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs text-gray-500 mb-1">Min. Views</div>
+              <div class="font-semibold flex items-center justify-center gap-1">👁 5,000</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs text-gray-500 mb-1">Platforms</div>
+              <div class="flex justify-center gap-1">
+                <span>📷</span>
+                <span>📘</span>
+                <span>▶️</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs text-gray-500 mb-1">Languages</div>
+              <div class="flex justify-center gap-1 text-xs">
+                <span class="bg-gray-200 rounded px-1">English</span>
+                <span class="bg-gray-200 rounded px-1">Spanish</span>
+                <span class="bg-gray-200 rounded px-1">+2</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="text-xs text-gray-500 mb-1">Approval Rate</div>
+              <div class="font-semibold">87%</div>
+            </div>
+          </div>
+
+          <!-- Bonus Tiers Section -->
+          <div class="mb-6">
+            <h4 class="font-medium mb-3">View Bonus Tiers</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bonus-tier">
+                <span class="text-gray-600">25,000 views</span>
+                <span class="font-semibold text-green-600">+$50</span>
+              </div>
+              <div class="bonus-tier">
+                <span class="text-gray-600">50,000 views</span>
+                <span class="font-semibold text-green-600">+$125</span>
+              </div>
+              <div class="bonus-tier">
+                <span class="text-gray-600">100,000 views</span>
+                <span class="font-semibold text-green-600">+$225</span>
+              </div>
+              <div class="bonus-tier">
+                <span class="text-gray-600">250,000 views</span>
+                <span class="font-semibold text-green-600">+$350</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex gap-6 border-b border-gray-200 mb-4">
+            <button class="pb-3 border-b-2 border-[#111] font-medium">Examples</button>
+            <button class="pb-3 text-gray-500">Inspiration</button>
+          </div>
+
+          <!-- Video Examples with Earnings -->
+          <div class="flex gap-4 overflow-x-auto pb-4">
+            <div class="video-thumb w-[150px] h-[260px] flex-shrink-0">
+              <div class="absolute inset-0 bg-gradient-to-b from-gray-700 to-gray-900"></div>
+              <div class="absolute top-3 left-3 text-white text-xs bg-black/50 px-2 py-1 rounded">📅 Feb 5, 2026</div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-white text-4xl opacity-50">▶</span>
+              </div>
+              <div class="video-overlay">
+                <div class="flex justify-between text-sm">
+                  <span>▶️ 1.8M</span>
+                  <span class="text-green-400 font-semibold">$375</span>
+                </div>
+              </div>
+            </div>
+            <div class="video-thumb w-[150px] h-[260px] flex-shrink-0">
+              <div class="absolute inset-0 bg-gradient-to-b from-pink-700 to-pink-900"></div>
+              <div class="absolute top-3 left-3 text-white text-xs bg-black/50 px-2 py-1 rounded">📅 Feb 5, 2026</div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-white text-4xl opacity-50">▶</span>
+              </div>
+              <div class="video-overlay">
+                <div class="flex justify-between text-sm">
+                  <span>📷 1.8M</span>
+                  <span class="text-green-400 font-semibold">$375</span>
+                </div>
+              </div>
+            </div>
+            <div class="video-thumb w-[150px] h-[260px] flex-shrink-0">
+              <div class="absolute inset-0 bg-gradient-to-b from-blue-700 to-blue-900"></div>
+              <div class="absolute top-3 left-3 text-white text-xs bg-black/50 px-2 py-1 rounded">📅 Feb 5, 2026</div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-white text-4xl opacity-50">▶</span>
+              </div>
+              <div class="video-overlay">
+                <div class="flex justify-between text-sm">
+                  <span>▶️ 85K</span>
+                  <span class="text-green-400 font-semibold">$150</span>
+                </div>
+              </div>
+            </div>
+            <div class="video-thumb w-[150px] h-[260px] flex-shrink-0">
+              <div class="absolute inset-0 bg-gradient-to-b from-purple-700 to-purple-900"></div>
+              <div class="absolute top-3 left-3 text-white text-xs bg-black/50 px-2 py-1 rounded">📅 Feb 5, 2026</div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-white text-4xl opacity-50">▶</span>
+              </div>
+              <div class="video-overlay">
+                <div class="flex justify-between text-sm">
+                  <span>📷 42K</span>
+                  <span class="text-green-400 font-semibold">$75</span>
+                </div>
+              </div>
+            </div>
+            <div class="video-thumb w-[150px] h-[260px] flex-shrink-0">
+              <div class="absolute inset-0 bg-gradient-to-b from-orange-700 to-orange-900"></div>
+              <div class="absolute top-3 left-3 text-white text-xs bg-black/50 px-2 py-1 rounded">📅 Feb 5, 2026</div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-white text-4xl opacity-50">▶</span>
+              </div>
+              <div class="video-overlay">
+                <div class="flex justify-between text-sm">
+                  <span>📘 18K</span>
+                  <span class="text-green-400 font-semibold">$25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANW - Budget Settings (Base + Bonus)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif; }
+    .sidebar { background: #fff; border-right: 1px solid #e5e5e5; }
+    .nav-item { padding: 10px; border-radius: 12px; color: #666; }
+    .nav-item.active { background: #f5f5f5; color: #111; }
+    .step { color: #999; }
+    .step.completed { color: #22c55e; }
+    .step.current { color: #111; font-weight: 500; }
+    .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+    .payment-type { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 20px; cursor: pointer; color: #666; }
+    .payment-type.selected { border-color: #111; background: #111; color: #fff; }
+    .btn-primary { background: #111; color: #fff; border-radius: 10px; padding: 12px 24px; }
+    .btn-secondary { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 12px 24px; }
+    .bonus-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .bonus-input { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 16px; width: 150px; }
+    .bonus-input:focus { outline: none; border-color: #111; }
+    .add-tier { border: 1px dashed #ccc; border-radius: 8px; padding: 12px 16px; color: #666; cursor: pointer; }
+    .add-tier:hover { border-color: #999; color: #111; }
+    .workspace-item { border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar (same as other pages) -->
+    <aside class="sidebar w-[282px] flex flex-col shrink-0">
+      <div class="h-[88px] flex items-center px-4 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center">
+            <span class="text-xl">🔗</span>
+          </div>
+          <span class="font-semibold text-lg">AffiliateNetwork.com</span>
+        </div>
+      </div>
+      <div class="px-4 py-3.5 border-b border-gray-200">
+        <button class="w-full bg-[#111] text-white rounded-xl py-2.5 font-medium flex items-center justify-center gap-2">
+          <span class="text-lg">+</span>
+          Create campaign
+        </button>
+      </div>
+      <nav class="flex-1 p-4 space-y-1.5 border-b border-gray-200">
+        <a href="#" class="nav-item flex items-center gap-2"><span>🏠</span> Dashboard</a>
+        <a href="#" class="nav-item flex items-center gap-2"><span>📢</span> Campaigns</a>
+        <a href="#" class="nav-item flex items-center gap-2"><span>💳</span> Payments</a>
+        <a href="#" class="nav-item flex items-center gap-2"><span>🎬</span> Creators</a>
+        <a href="#" class="nav-item flex items-center gap-2"><span>⚙️</span> Settings</a>
+      </nav>
+      <div class="p-4 border-b border-gray-200">
+        <div class="workspace-item flex items-center gap-2">
+          <div class="w-5 h-5 bg-gradient-to-br from-pink-400 to-purple-500 rounded"></div>
+          <span class="flex-1">Rizz.app</span>
+          <span>▼</span>
+        </div>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-2 p-3 border border-gray-200 rounded-xl">
+          <div class="w-5 h-5 bg-gradient-to-br from-blue-400 to-green-400 rounded-full"></div>
+          <span class="text-sm truncate">kosta@adria.studio</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+      <!-- Header -->
+      <header class="h-[88px] flex items-center px-6 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">📊</span>
+          <span class="font-medium">Campaigns</span>
+          <span class="text-gray-400">›</span>
+          <span class="font-medium">Create Campaign</span>
+        </div>
+      </header>
+
+      <!-- Stepper -->
+      <div class="px-6 py-4 border-b border-gray-200">
+        <div class="flex items-center gap-6 text-sm">
+          <span class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Brand Information
+          </span>
+          <span class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Campaign Type
+          </span>
+          <span class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Campaign Details
+          </span>
+          <span class="step completed flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center text-xs">✓</span>
+            Campaign Rules
+          </span>
+          <span class="step current flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full border-2 border-gray-300"></span>
+            Budget Settings
+          </span>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="flex-1 overflow-auto p-6">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-semibold mb-2">Budget Settings</h1>
+          <p class="text-gray-500 mb-8">Configure the Base + Bonus payment structure for this campaign.</p>
+
+          <!-- Payment Type Selection -->
+          <section class="mb-8">
+            <h2 class="font-medium mb-4">Payment Type</h2>
+            <div class="flex gap-3 mb-6">
+              <button class="payment-type">CPM Only</button>
+              <button class="payment-type">Base Only</button>
+              <button class="payment-type">Base + CPM</button>
+              <button class="payment-type selected">Base + Bonus</button>
+            </div>
+          </section>
+
+          <!-- Base Payment -->
+          <section class="mb-8">
+            <h2 class="font-medium mb-2">Base Payment Per Post</h2>
+            <p class="text-gray-500 text-sm mb-4">Fixed amount paid for each approved video, regardless of views.</p>
+            <div class="card" style="max-width: 300px;">
+              <div class="flex items-center">
+                <span class="text-gray-500 mr-2">$</span>
+                <input type="text" value="25" class="text-2xl font-semibold outline-none flex-1 bg-transparent" />
+              </div>
+            </div>
+          </section>
+
+          <!-- View Bonus Tiers -->
+          <section class="mb-8">
+            <h2 class="font-medium mb-2">View Bonus Tiers</h2>
+            <p class="text-gray-500 text-sm mb-4">Set bonus amounts based on view thresholds. Videos reaching a tier will earn that bonus (not cumulative).</p>
+            
+            <div class="card">
+              <!-- Header -->
+              <div class="flex gap-4 mb-4 pb-4 border-b border-gray-200">
+                <div class="w-[150px] text-sm font-medium text-gray-500">Views Threshold</div>
+                <div class="w-[150px] text-sm font-medium text-gray-500">Bonus Amount</div>
+                <div class="flex-1"></div>
+              </div>
+
+              <!-- Tier Rows -->
+              <div class="bonus-row">
+                <input type="text" class="bonus-input" value="25,000" placeholder="Views" />
+                <span class="text-gray-400">→</span>
+                <div class="flex items-center bonus-input">
+                  <span class="text-gray-500 mr-1">$</span>
+                  <input type="text" value="50" class="outline-none flex-1 bg-transparent" />
+                </div>
+                <button class="text-gray-400 hover:text-red-500 p-2">✕</button>
+              </div>
+
+              <div class="bonus-row">
+                <input type="text" class="bonus-input" value="50,000" placeholder="Views" />
+                <span class="text-gray-400">→</span>
+                <div class="flex items-center bonus-input">
+                  <span class="text-gray-500 mr-1">$</span>
+                  <input type="text" value="125" class="outline-none flex-1 bg-transparent" />
+                </div>
+                <button class="text-gray-400 hover:text-red-500 p-2">✕</button>
+              </div>
+
+              <div class="bonus-row">
+                <input type="text" class="bonus-input" value="100,000" placeholder="Views" />
+                <span class="text-gray-400">→</span>
+                <div class="flex items-center bonus-input">
+                  <span class="text-gray-500 mr-1">$</span>
+                  <input type="text" value="225" class="outline-none flex-1 bg-transparent" />
+                </div>
+                <button class="text-gray-400 hover:text-red-500 p-2">✕</button>
+              </div>
+
+              <div class="bonus-row">
+                <input type="text" class="bonus-input" value="250,000" placeholder="Views" />
+                <span class="text-gray-400">→</span>
+                <div class="flex items-center bonus-input">
+                  <span class="text-gray-500 mr-1">$</span>
+                  <input type="text" value="350" class="outline-none flex-1 bg-transparent" />
+                </div>
+                <button class="text-gray-400 hover:text-red-500 p-2">✕</button>
+              </div>
+
+              <!-- Add Tier Button -->
+              <button class="add-tier w-full mt-4 text-center">
+                + Add Bonus Tier
+              </button>
+            </div>
+
+            <!-- Example Explanation -->
+            <div class="mt-4 p-4 bg-gray-50 rounded-xl text-sm text-gray-600">
+              <strong>Example:</strong> A video with 75,000 views would earn the creator:
+              <ul class="mt-2 ml-4 list-disc">
+                <li>Base payment: $25</li>
+                <li>View bonus (50K tier): $125</li>
+                <li><strong>Total: $150</strong></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Total Campaign Budget -->
+          <section class="mb-8">
+            <h2 class="font-medium mb-4">Total Campaign Budget</h2>
+            <div class="card" style="max-width: 300px;">
+              <div class="flex items-center">
+                <span class="text-gray-500 mr-2">$</span>
+                <input type="text" value="50,000" class="text-2xl font-semibold outline-none flex-1 bg-transparent" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+            <div class="flex gap-3">
+              <button class="btn-secondary">Go Back</button>
+              <button class="btn-primary">Next Step</button>
+            </div>
+            <button class="btn-secondary">Save As Draft</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
